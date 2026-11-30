@@ -40,12 +40,12 @@ while ($p) { "{0} {1}" -f $p.ProcessId, $p.Name; $p = Get-CimInstance Win32_Proc
 
 祖先链要点（本机）：
 
-```text
-pwsh.exe（工具进程）
-  ← DeepSeek Harness.exe（agent 宿主；命令行含 ...\resources\app.asar\dsh\node_modules\@deepseek-ai\...）
-  ← DeepSeek Harness.exe（--expose-internals，服务进程）
-  ← DeepSeek Harness.exe（Electron 主进程）
-  ← explorer.exe
+```mermaid
+flowchart BT
+  P["pwsh.exe（工具进程）"] --> H1["DeepSeek Harness.exe（agent 宿主）"]
+  H1 --> H2["DeepSeek Harness.exe（--expose-internals，服务进程）"]
+  H2 --> H3["DeepSeek Harness.exe（Electron 主进程）"]
+  H3 --> E["explorer.exe"]
 ```
 
 另外，系统提示里给的「implementation checkout」若形如 `<install>\resources\app.asar\dsh`，即可直接判为安装版桌面。

@@ -18,11 +18,12 @@ flowchart TD
   A["要出 PDF"] --> B{"需要文字层？<br/>检索 / 复制 / 引用"}
   B -->|"不需要，版式能看即可"| C["Pillow 纯用户态排版"]
   B -->|"需要"| D{"当前是 danger-full-access？"}
-  D -->|"否，Low IL"| E["Word COM 调用挂起<br/>Edge 退出码 0 但无文件"]
+  D -->|"否，Low IL"| E["Word COM 调用不返回"]
   E --> F["升到 danger-full-access 重跑<br/>或退回 Pillow"]
   D -->|"是，Medium IL"| G["Word COM 导出"]
   C --> H["位图 PDF：无文字层"]
   G --> I["文字层 PDF：ToUnicode 大于 0"]
+  K["Edge 无头打印（独立原因，与权限无关）<br/>已有 Edge 实例时退出码 0 但无文件<br/>改用 Test-Path + 字节数校验"]
 ```
 
 当次走的是「Pillow 先出稿 → 发现没有文字层 → 切权限用 Word 重导 26 页文字版」；两条路都留下产物，不是二选一的重做。

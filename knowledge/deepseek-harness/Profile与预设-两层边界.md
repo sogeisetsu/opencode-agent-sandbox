@@ -106,7 +106,7 @@ preset 里写了某个包，但当前 profile 的**运行时解析表**看不到
 | 说法 | 实际含义 | 主要由谁决定 |
 |---|---|---|
 | **包解析注入** | 让 `name` 能 import 到；来自安装包、profile 依赖或已选 bundle 的依赖闭包 | Profile |
-| **配置合成注入** | bundle patch、profile patch、home patch、命令行 overlay 叠成最终 entry 树 | Profile；preset 声明本身也是这棵 Host 树里的一行 |
+| **配置合成注入** | bundle patch、profile patch、home patch、命令行 overlay 叠成最终 entry 树（顺序与「整段替换 `config`」语义见[配置分层与目录](配置分层与目录.md)） | Profile；preset 声明本身也是这棵 Host 树里的一行 |
 | **Cordis 依赖注入** | row 的 `inject` 与插件类的 `static inject` 要求服务先可用；`ctx.get()` 按 context/realm 查找 | Profile 提供 Host 服务；Preset 在同一 realm 内提供组内服务 |
 | **作用域注册注入** | 工具、prompt section、skill、listener 等注册进 scoped registry；子 scope 看祖先，近者遮蔽远者 | Preset + Agent scope |
 | **模型上下文注入** | 上述注册最终变成系统提示词、工具 schema、skill 目录或 user-role context | Host 与 Preset 共同决定，Preset 决定每个 Agent 看到哪一份 |

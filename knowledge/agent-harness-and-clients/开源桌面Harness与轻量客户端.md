@@ -37,7 +37,7 @@ graph TD
 | `beipo-ai/NorthCUA` | 45 | Python | 开源 Desktop/Web agent harness，强调长程记忆、在线评估、可恢复批次 |
 | `ahwurm/localharness` | 58 | Python | 面向**本地 LLM** 的编码 agent harness，自带事件流、日志、性能数据 |
 
-ZCode 的已知细节（来自仓库 README 与公开报道，**已验证于公开材料**）：
+ZCode 的已知细节（来自仓库 README 与公开报道，（来自仓库 README 与公开报道，**文档级**））：
 
 - 开源时间 2026-09-20，Apache-2.0，pnpm monorepo，Node 24.14 / pnpm 10.33（版本以 `mise.toml` 为准）。
 - 三种入口共享后端：`zcode`（TUI）、`zcode --web`、`pnpm dev:desktop`。
