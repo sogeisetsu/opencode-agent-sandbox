@@ -23,7 +23,7 @@
 └── .git                      → 内容是 "gitdir: <repo>/.git/worktrees/featA"
 ```
 
-要点：主工作树的路径**不落盘**，链接工作树的路径**以绝对路径落在 `gitdir` 里**。
+要点：主工作树的路径**不落盘**；链接工作树的路径**默认以绝对路径**写进 `gitdir`，加 `git worktree add --relative-paths`（或设 `worktree.useRelativePaths=true`）时存相对路径——后者会启用 `extensions.relativeWorktrees`，旧版 Git 不兼容。
 
 ## 看现状（只读）
 
@@ -36,7 +36,7 @@ git worktree list --porcelain  # 机器可读，脚本用这个
 
 ```bash
 git worktree remove <path>          # 干净时够用
-git worktree remove --force <path>  # 有未提交/未跟踪改动时必须加，否则拒绝
+git worktree remove --force <path>  # 脏或被 lock 时拒绝；脏加 --force，locked 要 --force --force
 git worktree prune                  # 清掉"登记还在、目录已没了"的僵尸项
 git worktree list                  # 自检
 ```
@@ -52,7 +52,7 @@ git worktree list --porcelain | Select-String '^worktree ' |
 
 现象：`git worktree remove` 报错，或者登记没了、目录还在；`Remove-Item` 也报 "被另一个进程使用"。
 
-原因：Windows 上只要**任何进程把该目录作为自己的工作目录（cwd）**，整个目录就被句柄锁住，删不掉。常见占用者：还开着的编辑器、终端、AI 会话进程。文件全删光了但目录节点留着，通常就是这种情况。
+原因（两种，容易混）：① 进程把该目录作为 **cwd** —— 目录节点被句柄锁住，文件删光了目录还在；② 进程仍打开目录里的文件 —— 文件锁住、目录节点本身可删。常见占用者：还开着的编辑器、终端、AI 会话进程。
 
 处理顺序：
 

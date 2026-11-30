@@ -70,7 +70,7 @@ MCP 规范对 `annotations`（含 `readOnlyHint`）的原文是：
 
 反例：`gh auth` 一份、Git Credential Manager 另一份、MCP 配置里再手写一个 PAT —— 三份独立过期、独立 scope。
 
-**已验证**：`gh auth status` 与 `git push` 的凭据本来就是分开的，这一点在 `github-cli/gh-命令速查与排查.md` 里有实测记录。
+**更正**：「gh 与 git 凭据分开」只在**没跑过 `gh auth setup-git`** 时成立。跑了之后 gh 会被写成 git 的 credential helper，两者同源，`gh auth logout` 会让 `git push` 直接 401。排查前先确认有没有 setup-git，细节见 [`../github-cli/gh-命令速查与排查.md`](../github-cli/gh-命令速查与排查.md)。
 
 ## CLI 侧的真实风险不是权限
 

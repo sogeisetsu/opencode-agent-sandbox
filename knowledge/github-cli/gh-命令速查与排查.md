@@ -1,5 +1,7 @@
 # `gh` 命令速查与排查
 
+> 核对：2026-12-01。`auth status` 的输出格式与 `--json` 字段名随版本变，换版本后先重跑下面三条只读命令。
+
 ## 先确认能不能用（只读）
 
 ```bash
@@ -38,7 +40,7 @@ gh repo …    远程仓库（create / list / view / clone / delete）
 gh api …     直接打 REST/GraphQL（--jq 过滤输出，脚本友好）
 gh pr …      Pull Request
 gh issue …   Issue
-gh auth …    登录态与 scope（无 --force 参数时不会是破坏性操作）
+gh auth …    登录态与 scope；`logout` 会删本地凭据、`token` 会明文打印 token，两个都别在 agent 会话里跑
 ```
 
 ## 排查表
@@ -52,5 +54,5 @@ gh auth …    登录态与 scope（无 --force 参数时不会是破坏性操�
 
 ## 注意
 
-- `gh` 与 Git 的 **HTTP 凭据互不相干**：吊销其中一个不影响另一个推送，排查时要分开验证。
+- `gh` 与 Git 的 HTTP 凭据**默认分开**：没跑过 `gh auth setup-git` 时互不影响，吊销一个不影响另一个推送。但 `gh auth setup-git` 会把 gh 写成 git 的 credential helper（`credential.https://<host>.helper = !gh auth git-credential`），此后两者就是同一份，`gh auth logout` 会让 `git push` 直接 401。排查前先确认有没有 setup-git。
 - 脚本里优先用 `--json` + `--jq`，比解析人类可读输出稳。

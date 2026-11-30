@@ -6,7 +6,7 @@
 
 ## 差异实例（文档级，2026-11 快照）
 
-- Terminal-Bench 4.0：DeepSeek V4.1 Flash 在腾讯口径 40.0、在 MiniMax 发布表 42.3、在 Vals AI 39.39、在 Artificial Analysis 26.8；GLM-5.3 Flash 腾讯 35.4、AA 32.8。
+- Terminal-Bench 4.0：DeepSeek V4.1 Flash-1017 在腾讯口径 40.0、在 MiniMax 发布表 42.3、在 Vals AI 39.39、在 Artificial Analysis 26.8；GLM-5.3 Flash 腾讯 35.4、AA 32.8。注意同一张 MiniMax 表里普通 V4.1 Flash 是 31.2、1017 是 42.3，两者不能混称。
 - AA Intelligence Index：版本差异很大——GLM-5.3 在 v5.0.1 的 max 档是 32，旧口径引用为 42；GLM-5.3 Flash 是 28 对 42；MiniMax M3.1 Flash 是 29 对 42、DeepSeek 1017 是 33 对 45。
 - Vals Index 也有版本差：Hy4 当前页 57.87%，v2.2 口径 59.35%。
 - DeepSWE：GLM-5.3 Flash 自家 63.4、腾讯 67.8。
