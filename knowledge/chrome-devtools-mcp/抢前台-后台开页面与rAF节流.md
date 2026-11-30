@@ -1,5 +1,7 @@
 # Chrome DevTools MCP 会把你的 Chrome 窗口顶到前台
 
+> 时效：本篇未记录核对日期与 chrome-devtools-mcp 版本；`new_page` / `select_page` 的参数与默认值随版本变，引用前以当前 help 复核。
+
 ## 结论（已验证）
 
 用 chrome-devtools MCP 开页面/切页面，默认会把 Chrome 窗口拉到前台，抢走你正在用的窗口。

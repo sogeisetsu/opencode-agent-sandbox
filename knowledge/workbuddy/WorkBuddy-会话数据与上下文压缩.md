@@ -108,7 +108,7 @@ Get-Content <session>.jsonl | ForEach-Object { ($_ | ConvertFrom-Json).type }
 # 注入块
 rg -o "system-reminder|__codebuddyLocal" <session>.jsonl
 
-# 压缩枚举与别名
+# 压缩枚举与别名（注意：PowerShell 双引号不转义反斜杠，把 `\u603B` 写成 `\\\\u603B` 会让 rg 去找「两个反斜杠」；命中不到就按中文字面 `rg -a "<中文>"` 检索）
 rg -a "PRE_MESSAGE_AUTO|EMERGENCY_AUTO|user-command|\\\\u603B\\\\u7ED3" "<install>/resources/app.asar"
 ```
 

@@ -1,5 +1,7 @@
 # 用 DevTools trace 量化前端动画的每帧开销
 
+> 时效：本篇未记录核对日期与 chrome-devtools-mcp 版本；工具参数名随版本变，引用前用当前的 `performance_*` help 复核。
+
 ## 结论（已验证）
 
 要比较两个 HTML 动画谁更省资源，别只看 FPS。用 CDP trace 拆到每帧各环节，才能定位"到底哪一块贵"。

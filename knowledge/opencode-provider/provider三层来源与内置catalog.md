@@ -1,5 +1,7 @@
 # provider 的三层来源：内置 catalog / 你的配置 / 覆盖结果
 
+> 快照：2026-08（本机 opencode 2.x 与当期 `api.json`）。provider 计数、catalog 体积都随 catalog 更新而变。
+
 ## 一句话
 
 `opencode.jsonc` 里的 `provider` 块**不是定义，是覆盖层**——provider 的"定义"来自 opencode 内置的 catalog（从 `models.opencode.ai` 下载）；你写同名的块，只是在 catalog 之上改字段。
@@ -19,7 +21,7 @@ flowchart LR
 ## catalog 是什么（实测）
 
 - 从 `https://models.opencode.ai/api.json` 下载（实测实物 ~5.8 MB、232 个 provider）。
-- catalog 里的条目会**自动变成可用的 integration**：对照另一条 API，运行实例 `/api/integration` 返回 235 个。
+- catalog 里的条目会**自动变成可用的 integration**：对照另一条 API，运行实例 `/api/integration` 返回 235 个（与 catalog 的 232 差 3 个，未逐个查明——可能来自本地配置或内置插件，别把两者当严格等号）。
 - 二进制里能搜到对应实现与报错文案：`Failed to cache models.dev catalog`、`Failed to fetch models.dev`，引用 `@opencode/ModelsDev`。
 - catalog 里 `opencode-go` 的完整条目（实测读出）：
 

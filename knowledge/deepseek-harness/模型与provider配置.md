@@ -90,8 +90,9 @@ HTTP 429 {"error":{"message":"inference exceeds tpm/rpm limit","type":"rate_limi
 flowchart TD
   A["点『拉取模型』或调用 discoverModels"] --> B{"路由名在内置目录里？"}
   B -->|"是"| C["直接读打包 JSON 快照<br/>不发网络请求"]
-  B -->|"否（自定义路由）"| D["联网 GET /models<br/>仅 openai-completions / openai-responses"]
-  D -->|"anthropic-messages / google-generative-ai"| E["返回 DISCOVERY_UNSUPPORTED<br/>只能手填模型 id"]
+  B -->|"否（自定义路由）"| P{"协议是 openai-completions / openai-responses？"}
+  P -->|"是"| D["联网 GET /models"]
+  P -->|"否（anthropic-messages / google-generative-ai）"| E["返回 DISCOVERY_UNSUPPORTED<br/>只能手填模型 id"]
 ```
 
 ## opencode-go 的真实结构：2 个 Base URL、4 种协议、逐模型不同
@@ -111,8 +112,7 @@ flowchart TD
 
 pi-ai 的两条规则决定了「换路由名 + 拉取模型」方案对它是残缺的：
 
-> **One wire protocol per route** —— `api` 作用于整条路由，混合协议的目录路由无法托管另一协议的模型，解决办法是把提供商拆成多个路由键。
-> 只有 `openai-completions` / `openai-responses` 支持联网发现；Anthropic / Gemini 会返回 `DISCOVERY_UNSUPPORTED`，只能手填模型 id。
+> **One wire protocol per route** —— `api` 作用于整条路由，混合协议的目录路由无法托管另一协议的模型，解决办法是把提供商拆成多个路由键。协议分流与 `DISCOVERY_UNSUPPORTED` 的判定见上面的图。
 
 ## 想拿到「最新模型列表」的三条路（从轻到重）
 
@@ -180,7 +180,7 @@ child LLM route "<provider>/<model>" is not allowed for this Session
         model: <model-id>
 ```
 
-❓ 待确认：会话内实测改完白名单后连续 3 次 `subagent(provider=..., model=...)` 仍报同一句错误，是会话级快照未热加载还是 patch 未生效，当时没有定论——按「改完必须重启/新开会话」预设。
+- **未核实**：改完 `allowedModels` 后是否要重启或新开会话才生效。会话内连续 3 次 `subagent(provider=…, model=…)` 仍报同一句错误，原因未定位；暂按「需要重启/新开会话」处理。
 
 ## 自定义 `models` 列表会整体替换内置目录
 

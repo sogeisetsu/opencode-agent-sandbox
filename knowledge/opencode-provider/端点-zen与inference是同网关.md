@@ -1,5 +1,7 @@
 # 端点：`/zen/*` 与 `/inference/*` 是同一个网关
 
+> 快照：2026-08（本机 opencode 2.x 与当期内置 catalog）。模型计数来自当期 catalog，会随版本变化。
+
 ## 一句话
 
 `/zen/*` 和 `/inference/*` 是同一个网关的**别名**（错误响应逐字相同），chat 端点是 `…/go/openai/v1/chat/completions`；但**模型列表在另一个路径**，拼到 chat base 后面会 404。

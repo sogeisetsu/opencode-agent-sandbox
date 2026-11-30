@@ -24,11 +24,12 @@
 
 ## 现状（实测时点）
 
-- 当前 preset 是 `jibei-factory`（**不是** `opencode-go`），其 8 个模型全部在线可用。
+- 当前 preset 是自定义 preset `<preset-name>`（**不是** `opencode-go`），其 8 个模型全部在线可用。
 - `presets/opencode-go/*` 里那两个解析不到的模型见 `opencode-provider/配置块是覆盖层-删了会怎样.md` 末尾。
 
 ## 已验证 / 推测
 
-- **已验证（他次会话实测，本文件未复验）**：`GENERATED_PRESETS` 取值与生成关系、bundle 里 0 处端点串、`generateLiteConfig()` 返回键集、对 `config.provider` 的只读探测用途、doctor 只读、引用面计数、当前 preset。
+- **源码级（他次会话核对，本文件未复验）**：`GENERATED_PRESETS` 取值与生成关系、bundle 里 0 处端点串、`generateLiteConfig()` 返回键集、对 `config.provider` 的只读探测用途、doctor 只读、引用面计数、当前 preset。
 - **推测**：无。
 - 时效提醒：预设名、引用面计数、模型名都会随插件与套餐更新变化。
+- **未复验项**：上列源码级各项均来自他次会话的包内阅读，本次没有重读 `~/.cache/opencode/npm` 下的包；引用前按原路径重查。

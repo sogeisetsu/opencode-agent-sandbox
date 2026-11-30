@@ -59,7 +59,7 @@
 & '<git>\bin\bash.exe' -lc 'bash --version | head -1; mapfile -t a < <(printf "1\n2\n"); echo ${#a[@]}; command -v jq'
 ```
 
-实测输出：`GNU bash, version 5.3.9(1)-release (x86_64-pc-cygwin)`、`mapfile_n=2`、`jq` 解析到 WinGet 装的那份。`/tmp` 在 Git Bash 里存在且可写（映射到哪属推测，不影响用），`/tmp/openclaw` 只是没建，不是不可写。
+实测输出（原记录照抄）：`GNU bash, version 5.3.9(1)-release (x86_64-pc-cygwin)`、`mapfile_n=2`、`jq` 解析到 WinGet 装的那份。**待复核**：Git for Windows 的 bash 版本串通常是 `x86_64-pc-msys`，原记录的 `cygwin` 与 Git Bash 这个前提冲突，重跑时以实际输出为准；`mapfile_n=2` 是自加标签，对应的是的第二行输出 `2`（`${#a[@]}` 的长度，说明 `mapfile` 可用）。`/tmp` 在 Git Bash 里存在且可写（映射到哪属推测，不影响用），`/tmp/openclaw` 只是没建，不是不可写。
 
 `[本机]` 结论：**Windows 上不必为 bash/jq/mapfile 上 WSL2**，真正没验证的只剩两点——Python 依赖（httpx / pillow / python-dotenv）是否装好，以及 `sn-infographic` 的 Main/Worker 子代理架构需要宿主提供 subagent 能力。
 

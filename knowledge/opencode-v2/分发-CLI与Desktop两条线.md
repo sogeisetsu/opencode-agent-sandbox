@@ -1,5 +1,7 @@
 # OpenCode 的分发：CLI 与 Desktop 是两条独立线
 
+> 核对：2026-11-02（上游 `dev` 分支快照 + 本机 Windows 安装包）；CLI 版本周级迭代，引用前以当次源码/发布包为准。
+
 ## 一句话
 
 装 CLI 不会带来 Desktop；反过来 Desktop 里**打包了一份完整 CLI**，运行时把它当后台 server 拉起来。
