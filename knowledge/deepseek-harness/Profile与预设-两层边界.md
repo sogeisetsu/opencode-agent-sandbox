@@ -40,9 +40,7 @@ flowchart TB
 | **preset 子插件（Agent 级）** | `preset-<id>` 行的 `config.plugins` | 会话选中的预设 | persona、prompt 片段、限定作用域的工具、策略 | 只引用可解析包，不装包；已有 Agent 保留绑定时的 revision |
 | **Client 模块（浏览器面）** | bundle 的 `dsh.client`（`platform` / `immediately` / `inject` + `./client` 导出） | 随那条 Host 行加载，浏览器按 slot 注册 | UI 装饰、页面、菜单 | 不是第四种挂载位置，是 Host 行派生出的浏览器执行面；preset 管不到 |
 
-### 一句话比喻：Profile 管「装不装、怎么配」，Preset 管「用不用」
-
-> **Profile 决定它有没有被安装、以及如何配置；Preset 决定它是否被启用。**
+### 一句话比喻：Profile 负责备料与出厂装配，Preset 负责点菜
 
 拆成三句：
 

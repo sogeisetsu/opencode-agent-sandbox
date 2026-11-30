@@ -118,7 +118,7 @@ pi-ai 的两条规则决定了「换路由名 + 拉取模型」方案对它是�
 
 | 方案 | 做法 | 代价 |
 |---|---|---|
-| A. 升级 DSH | 等下一次 nightly 发布（大概率顺带升 pi-ai） | 当前无可升级版本，只能等 |
+| A. 升级 DSH | 等下一次 nightly 发布（大概率顺带升 pi-ai） | 2026-11-21 核对时该通道无新版本；npm `next` 已有 0.2.2-rc.5（11-18 发布），以当次通道为准 |
 | B. Custom model API 绕过静态目录 | 设置 → 模型 → 添加提供商 → 选 **Custom model API**，**路由名不要用目录里已有的名字**，Base URL 填实际地址，点「拉取模型」→ 这时才真的联网 | 对 opencode-go 需**按协议拆成多条路由**；Anthropic/Gemini 不支持自动发现，模型 id 与 `thinkingLevelMap`/`compat` 要手填，配错报 `UNSUPPORTED_REASONING_EFFORT` |
 | C. 装对应插件 | 插件自己实现 `GET /models` + 内存/磁盘缓存，支持 3 种协议（无 Gemini） | 多引入一份进程内第三方代码；为刷列表装它性价比低 |
 
