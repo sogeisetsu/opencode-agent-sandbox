@@ -64,5 +64,5 @@ ssh -L 49374:127.0.0.1:49374 <server>
 
 - 已验证（官方文档）：pair 链接 5 分钟一次性、30 天会话、改密码登出、`service set` 各项、`serve`、`pair --remote` 与 `--yes`、CORS 语义。
 - 已验证（本机）：Windows 上的实际监听端口是 49374，且无持久化覆盖（与官方文档的 45278 不符，见上节存疑说明）。
-- 已验证（源码）：`SESSION_TTL_SECONDS` 硬编码、token = HMAC(password)、cookie 名带端口、配对码 5 分钟一次性、web shell 由内嵌 app 归档提供。
+- **源码级**（上游 `dev`）：`SESSION_TTL_SECONDS` 硬编码、token = HMAC(password)、cookie 名带端口、配对码 5 分钟一次性、web shell 由内嵌 app 归档提供。
 - **随时间变化**：这是产品面，数值（TTL / 端口）可能被改。

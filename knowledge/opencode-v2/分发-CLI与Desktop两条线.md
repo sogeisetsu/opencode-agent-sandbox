@@ -58,5 +58,5 @@
 ## 已验证 / 随时间变化
 
 - 已验证（官方文档）：安装途径、Windows 无包管理器、Desktop 分发格式。
-- 已验证（源码）：内含 CLI 二进制、stage 到 userData、只当 server、macOS gate、`cleanStages`。
+- **源码级**（上游 `dev`，未实跑）：内含 CLI 二进制、stage 到 userData、只当 server、macOS gate、`cleanStages`。
 - **随时间变化**：仓库包结构与 stage 具体行为迭代很快，引用前以当前源码为准。
