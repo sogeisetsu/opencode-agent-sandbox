@@ -40,7 +40,7 @@
 | `document-generation/` | Windows 生成中文 PDF 的两条路：Pillow 纯用户态位图（无文字层，5 类排版 bug、A4@200dpi 常量、看图验收）vs Word COM 文字层（需 `danger-full-access`，Low IL 下挂起）；PDF 页码/`ToUnicode` 字节级验收与两种「假成功」 |
 | `exam-prep/` | 考试备考的事实与真伪校验：山东省考行政执法专业科目的考情、回忆版真题发布节奏与入口、小红书笔记 ID 时间戳反推、AI 假真题三处硬特征；方法可迁移，日期/题量/渠道以当年度公告为准 |
 | `planning-capabilities/` | 从想法到计划的 14 个能力：`/weigh`、`/plan-feature`、`/craft-goal` 三个 OpenChamber 命令，加上 config / OMO 的 skill，按"卡在哪一步"分流；另附上游的 `enhance-prompt` 三种形态（命令型 skill / 可安装 skill 包 / 插件）判据 |
-| `classic-animation/` | 早期美国动画的放映与工艺：米老鼠短片作为正片前加映短片的首映与重映、黑白与三色 Technicolor 的时间线和成本口径、1928 年电视的真实状态、赛璐珞分层描线 / 背面涂色 / 定位钉 / 逐格曝光 / 一拍二的完整流程，以及「分层 vs 涂背面」的目的差异；另收《蒸汽船威利》「首部有声片」之争（Song Car-Tunes / 晚餐时光）、barsheet 与弹球同步、鹦鹉台词与三个榜单名次 |
+| `classic-animation/` | 早期美国动画的放映与工艺：米老鼠短片作为正片前加映短片的首映与重映、黑白与三色 Technicolor 的时间线和成本口径、1928 年电视的真实状态、赛璐珞分层描线 / 背面涂色 / 定位钉 / 逐格曝光 / 一拍二的完整流程，以及「分层 vs 涂背面」的目的差异；另收《蒸汽船威利》「首部有声片」之争（Song Car-Tunes / 晚餐时光）、barsheet 与弹球同步、鹦鹉台词与三个榜单名次；以及感光胶片的冲洗链条（潜影→显影→停显→定影）、「正/负是影像极性而非胶片品种」、原底→中间正片→中间负片→发行拷贝的四代链路、反转片这条绕路与 Polavision 这个「拍完即播」的唯一例外 |
 | `reading-notes/` | 读书/史料笔记（非实测）：《卫国那些事儿》与《左传》引文核对 |
 | `review-commands/` | 三种审查命令的分工：`/review` 是引擎内置（模板在源码里，界面改不了），`/handoff-review`、`/workspace-review` 是宿主魔法提示词（可改）；附命令来源的核对方法；以及会话内让 agent 自查改动的三种提示词写法与四个必加约束 |
 | `session-provenance/` | 从 `opencode.db` 回溯某文件是哪个模型、哪次会话产出的（相似度比对、multi-run worktree 的过滤坑） |
