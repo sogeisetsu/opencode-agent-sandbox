@@ -48,9 +48,11 @@ spanS = (t1 - t0) / 1e6
 | └ Paint | 0.40 ms（2 次/帧） | 0.46 ms（2 次/帧） |
 | └ UpdateLayoutTree | 0.39 ms / 4.3 次 | 0.36 ms / 2.6 次 |
 | └ Layout | 0.19 ms | 0.16 ms |
-| └ RasterTask | 0.20 ms | 0.21 ms |
+| 合成线程 RasterTask（不计入主线程合计） | 0.20 ms | 0.21 ms |
 | 每帧 DOM 属性写 | 10 次 | 15 次 |
 | 长任务 | 0 | 0 |
+
+分项之和是 1.49 ms（0.51+0.40+0.39+0.19），与合计 1.83 ms 的差额来自未列出的 `PrePaint` / `Commit`；`RasterTask` 跑在合成线程，本来就不该进这个合计。
 
 结论：两者都远低于 16.7ms 预算（约 10 倍余量），性能上分不出高下；差别只在写法 —— 一个把背景滚动交给 SMIL 声明式动画（每帧少写属性），一个每帧手写 15 次 transform。
 
@@ -59,11 +61,12 @@ spanS = (t1 - t0) / 1e6
 只要"每帧写几次 DOM"，不必开 trace，页面里挂个 `MutationObserver` 数属性变更即可：
 
 ```js
+let muts = 0;
 const mo = new MutationObserver(l => { muts += l.length; });
 mo.observe(document.body, { attributes: true, subtree: true });
 ```
 
-3 秒后 `muts / 3` 就是每秒属性写次数，除以帧数即每帧次数。实测数值与源码里 `setAttribute` 的条数完全对得上（10 和 15），可以用来交叉验证 trace 的结论。
+3 秒后 `muts / 3` 就是每秒属性写次数，除以帧数即每帧次数；数完 `mo.disconnect()` 收工。实测数值与源码里 `setAttribute` 的条数完全对得上（10 和 15），可以用来交叉验证 trace 的结论。
 
 ## 注意
 

@@ -52,7 +52,7 @@
 | 范围 | 位置 | 生效范围 |
 |---|---|---|
 | 用户级（宿主） | `~/.workbuddy/skills/<name>/SKILL.md` | 跨项目，仅本机 |
-| 用户级（CLI） | `~/.codebuddy/skills/<name>/SKILL.md` | 跨项目，仅本机 |
+| 用户级（CLI） | `~/.codebuddy/skills/<name>/SKILL.md` | 跨项目，仅本机（代码里的扫描项；本机默认**没有**这个目录，需自建后才生效，见[宿主与 CLI 的能力边界](WorkBuddy-宿主与CLI-能力边界.md)） |
 | 工作区级 | `<workspace>/.workbuddy/skills/` | 只在该项目被发现，可随项目分发 |
 | 工作区级（兼容） | `<workspace>/.codebuddy/skills/`、`<workspace>/.workbuddy-ai/skills/` | 同上 |
 | 内置 | `<install>/resources/app.asar` 内 + `~/.workbuddy/plugins/cache/workbuddy-builtin/` | 随应用，不能卸载 |

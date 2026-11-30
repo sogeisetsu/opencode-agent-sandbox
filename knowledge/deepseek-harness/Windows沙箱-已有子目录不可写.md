@@ -34,7 +34,7 @@ flowchart TD
 ## 症状（本机，已验证）
 
 - 工作区根：能写；会话期间新建的子目录：能写（创建时从根继承能力项与标签）。
-- **已存在**的子目录（如 `.git`、`knowledge/`、`evals/`）：shell 写入一律被拒；`git add`/`commit` 全部失败（要写 `.git/index`、`.git/index.lock`）。
+- **已存在**的子目录（如 `.git`、**已存在**的子目录（11-25 整树修复**之前**的 `.git`、`knowledge/`，以及至今未修的 `evals/`、`.openchamber/`）：shell 写入被拒……；`git add`/`commit` 全部失败（要写 `.git/index`、`.git/index.lock`）。
 - 同一批路径用文件工具 `write`/`edit` 写：成功。
 - 同模式下 `git push` 报 `schannel: AcquireCredentialsHandle failed: SEC_E_NO_CREDENTIALS`；切「完全权限」后立即成功。这是同一个受限令牌的症状，不是网络问题。
 

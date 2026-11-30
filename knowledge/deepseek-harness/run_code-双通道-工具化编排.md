@@ -1,6 +1,6 @@
 # DSH 的 run_code 双通道：把「直调还是写脚本」从 preset 挪到工具层
 
-> 核对：2026-11-08。依据 DSH 官方升级指南 `docs/upgrade-guide/v0.2.1-rc.2/tool-executor-plugins/`、`@deepseek-ai/dsh-ptc-runtime` 的包文档与相关包 README。**本机未装 DSH（`dsh` 不在 PATH），方案本身没有落地验证**，除标注外均属源码/文档级结论；标 **推测** 的需实跑确认。
+> 核对：2026-11-08。依据 DSH 官方升级指南 `docs/upgrade-guide/v0.2.1-rc.2/tool-executor-plugins/`、`@deepseek-ai/dsh-ptc-runtime` 的包文档与相关包 README。****核对时（2026-11-08）本机未装 DSH（`dsh` 不在 PATH）**，方案本身没有落地验证。，方案本身没有落地验证**，除标注外均属源码/文档级结论；标 **推测** 的需实跑确认。
 
 ## 一句话
 

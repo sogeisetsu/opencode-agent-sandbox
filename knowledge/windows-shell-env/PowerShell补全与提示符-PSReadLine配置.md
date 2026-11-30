@@ -25,7 +25,7 @@ PSReadLine                      2.4.5
 PredictionSource                HistoryAndPlugin
 PredictionViewStyle             InlineView
 EditMode                        Windows
-MaximumHistoryCount             0            # 0 = 不限制
+MaximumHistoryCount             0            # 0 = 未设覆盖，交互时取 $MaximumHistoryCount（默认 4096）
 Tab                             TabCompleteNext
 Ctrl+Spacebar                   MenuComplete
 AppsUseLightTheme               1
@@ -57,7 +57,7 @@ Set-PSReadLineOption -MaximumHistoryCount 10000
 
 - `-PredictionSource History` 只吃历史；本机默认是 `HistoryAndPlugin`（含插件提供的预测源），改窄会丢插件建议。
 - `ListView` 的预测文本颜色和 `InlineView` 不是同一个键，**不要以为设一个就两处都变**。
-- `-MaximumHistoryCount 0` 表示不限制；设成 10000 是主动限量。
+- `-MaximumHistoryCount` 只接受 ≥1（源码里是 `[ValidateRange(1, int.MaxValue)]`），**传 0 会报参数校验错误**，不存在「0 = 不限制」；默认 4096，设成 10000 是**放宽**上限（**源码级**，未在本机验证报错文案）。
 - 配置文件是 `$PROFILE`，不是 `$PROFILE.CurrentUserAllHosts` 的替代品；改错文件会出现"VS Code 终端生效、控制台不生效"。
 
 ## 4. 幂等写入：用标记块

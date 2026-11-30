@@ -1,6 +1,6 @@
 # Copilot / BYOK：能换什么、不能换什么
 
-> 来源：本机 VS Code 1.143 实测记录。标 **待确认** 的是推断，未复核。
+> 来源：本机 VS Code 1.143 实测记录；未逐条标注证据等级，标 **推测** 的条目为未复核推断。
 
 ## 市场里的旧条目别再装
 
@@ -49,7 +49,7 @@ Disabling AI features because builtin chat extension is disabled
 
 - 右下角 Copilot 用量图标消失（原先点开看额度）
 - 标题栏 `Try agents window` 按钮 + Copilot 聊天按钮消失
-- 小灯泡（`Alt+Insert`）里那组 AI 重构动作消失：`提取到封闭范围中的 constant`、`提取到 inner function`、`提取到 module 范围中的 function`、`Modify`、`Review`；剩下的是语言服务给的（源代码操作、Format with Prettier、整理导入、修复所有可修复的 JS/TS 问题、删除未使用的代码、添加所有缺少的导入）
+- 小灯泡（默认 `Ctrl+.`，本机因输入法冲突改到 `Alt+Insert`，见[键位篇](键位-覆盖项与组合键陷阱.md)）里那组 AI 重构动作消失：`提取到封闭范围中的 constant`、`提取到 inner function`、`提取到 module 范围中的 function`、`Modify`、`Review`；剩下的是语言服务给的（源代码操作、Format with Prettier、整理导入、修复所有可修复的 JS/TS 问题、删除未使用的代码、添加所有缺少的导入）
 - 灰字（ghost text）消失，但 `editor.action.triggerSuggest`（`Ctrl+Space`）照常 —— **补全列表来自语言服务，与 Copilot 无关**
 
 重载后 `chat.disableAIFeatures` 不再出现在 settings.json 里（重新启用时被清掉或回到默认）。

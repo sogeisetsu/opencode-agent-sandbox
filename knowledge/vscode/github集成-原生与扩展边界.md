@@ -1,16 +1,15 @@
 # VS Code 里的 GitHub：原生只有登录和 Git 操作
 
-> 来源：本机 VS Code 1.143 实测记录。标 **待确认** 的是推断，未复核。
+> 来源：本机 VS Code 1.143 实测记录；未逐条标注证据等级，标 **推测** 的条目为未复核推断。
 
 ## 能力边界
 
 原生只有 **登录 + 基本 Git 操作**。PR / Issue 相关功能要靠扩展，**GitHub Repositories**（远程浏览仓库）也是扩展。
 
-## 内置 github 扩展实际可用的命令
+## 内置 github 扩展的三条命令及其入口
 
-- `Publish to GitHub`
-- `Open on GitHub`
-- `Copy vscode.dev Link`
+- `Publish to GitHub` —— 命令面板可见
+- `Open on GitHub` / `Copy vscode.dev Link` —— 命令面板入口被 `when: "false"` 关掉，只能从各自的菜单入口触达
 
 `Create PR` 在它的 `package.json` 里是 `when=false`，**不会出现在命令面板**——不是坏了，是被关掉了。
 

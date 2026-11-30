@@ -55,12 +55,12 @@ wsl --import <distro> D:\wsl\<distro> D:\wsl\<distro>.tar --version 2
 来源：微软官方 WSL 文档与 Windows Command Line 博客（2026 Build 公布，公开预览）。
 
 - 名称是 **WSL container**，随 WSL 附带一个 CLI：`wslc.exe`（也提供 `container` 别名）。
-- 要求 **WSL 2.9.3 及以上**，通过 `wsl --update --pre-release` 获取；`wslc version` 可自检。
+- 要求 **WSL 2.9.3 及以上**；2026-09-29 转正式版后直接 `wsl --update` 即可，公测期（2.9.3 预发布）才需要 `--update --pre-release`；`wslc version` 可自检（**文档级**，2026-12 核对）。
 - 能力：`wslc run` / `wslc image list` / `wslc container list` / `wslc exec` / `wslc stats`，语法接近 docker，不需要 Docker Desktop。
 - 另有一套 NuGet API（`Microsoft.WSL.Containers`），供 Windows 应用以 C/C++/C# 调用 Linux 容器。
 - 底层改进：virtiofs 文件系统、consomme 网络模式、更积极的内存回收。
 
-**命名纠错**：公开材料里微软把它定位为 WSL 的功能增强，没有把它叫 "WSL 3"。看到"WSL 3 已发布"的说法，先按 WSL container 理解，并要求给出官方链接。**推测**："WSLS" 这类口口相传的叫法，大概率就是指 `wslc`。
+**命名纠错（2026-12 更新）**：微软的**发行包版本**后来推进到了 3.0.x（2026-09-29 转正式版，此前 2.9.13），但产品口径仍是「WSL containers 功能增强」，不是新的发行版格式或发行版类型。看到「WSL 3 已发布」先分清说的是**包版本**还是**发行版格式**，再按其指的发布号核对（**文档级**）。**推测**："WSLS" 这类口口相传的叫法，大概率就是指 `wslc`。
 
 对 agent 工具的意义：多了一个**比 Docker Desktop 更轻**的隔离选项；但它是容器，不是完整 VM，内核共享，隔离强度低于独立 WSL 发行版。
 

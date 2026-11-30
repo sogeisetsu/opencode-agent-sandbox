@@ -1,4 +1,4 @@
-# 免 Key 搜索服务：机制、五家对比、改造清单
+# 免 Key 搜索服务：机制、候选对比、改造清单
 
 > 核对：2026-11-08。三家免 Key 端点**本机实测**（HTTP 状态码 + 返回体摘录见「实测」节）；其余结论来自各项目 README 与 npm/GitHub 元数据，未实跑。标 **推测** 的未验证。领域迭代快（有项目 2026-11 刚做破坏性改版），结论有效窗口约 4–8 周。
 
@@ -45,7 +45,7 @@ curl -s -o /tmp/b.json -w "no-header   %{http_code}\n" --max-time 25 -X POST htt
 # 本机：with-header 200（tools 只有 search）；no-header 401 Valid OAuth Bearer token required
 ```
 
-## 候选对比（2026-11-07 元数据）
+## 候选对比（2026-11-07 元数据；5 个外部 MCP 项目 + 1 个自家插件）
 
 | 项目 | 5 家覆盖 | 免 Key | 回退 | 冷却 | 传输 | fetch |
 |---|---|---|---|---|---|---|

@@ -100,7 +100,7 @@ flowchart LR
 - 云端清空不影响本地 `MEMORY.md`，反之亦然；同一偏好可能两处各存一份，**不会自动去重**。
 - `MEMORY.md` 超 4,000 字符会被截断注入，项目级上限 3,000。
 - 项目级记忆目录在新工作区默认不存在，首次写入时才创建。
-- `~/.workbuddy/projects/<encoded>/` 名字带 projects，但存的是会话索引等客户端数据，不是项目级记忆。
+- `~/.workbuddy/projects/<encoded>/` 名字带 projects，但存的是**会话正文（JSONL）与索引**等客户端数据，不是项目级记忆（正文与索引的分工见[会话数据与上下文压缩](WorkBuddy-会话数据与上下文压缩.md)）。
 - 项目专属规则走工作区的 `AGENTS.md` / `CODEBUDDY.md`，与上面三项不混用。
 
 ## 验证记录
