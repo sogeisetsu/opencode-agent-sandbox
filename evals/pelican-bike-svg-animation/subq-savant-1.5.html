@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>鹈鹕骑自行车</title>
+  <style>
+    /* ---------- 页面外观 ---------- */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 20px;
+      background: radial-gradient(circle at 50% 0%, #fdf7ec 0%, #ecdfcc 72%);
+      color: #253247;
+      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+    }
+
+    figure { margin: 0; width: 100%; max-width: 1200px; }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 38px);
+      font-weight: 700;
+      letter-spacing: .08em;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      letter-spacing: .06em;
+      color: #7c7568;
+    }
+
+    .stage {
+      overflow: hidden;
+      border-radius: 26px;
+      background: #bfe6f2;
+      box-shadow: 0 24px 60px -24px rgba(37, 50, 71, .55);
+    }
+
+    .stage svg { display: block; width: 100%; height: auto; }
+
+    /* ---------- SVG 动画 ---------- */
+
+    /* 车轮：绕各自的轮毂（局部坐标原点）匀速旋转 */
+    .wheel {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spin 1.05s linear infinite;
+    }
+    .wheel-front { animation-delay: -.42s; } /* 前后轮错开一点，转动更自然 */
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* 路面虚线向左滚动，表现自行车正在前进 */
+    .road-dashes { animation: road .35s linear infinite; }
+    @keyframes road { to { transform: translateX(-160px); } }
+
+    /* 链条：偏移虚线，看起来像链条在传动 */
+    .chain {
+      stroke-dasharray: 6 4;
+      animation: chain .35s linear infinite;
+    }
+    @keyframes chain { to { stroke-dashoffset: -10; } }
+
+    /* 云朵与海面：缓慢往返漂移 */
+    .cloud { animation: drift 12s ease-in-out infinite alternate; }
+    .cloud-2 { animation-duration: 16s; animation-delay: -4s; }
+    .cloud-3 { animation-duration: 10s; animation-delay: -2s; }
+    @keyframes drift { to { transform: translateX(-28px); } }
+
+    .waves { animation: waves 6s ease-in-out infinite alternate; }
+    @keyframes waves { to { transform: translateX(-22px); } }
+
+    .boat { animation: boat 3s ease-in-out infinite alternate; }
+    @keyframes boat { to { transform: translateY(-3px); } }
+
+    /* 鹈鹕身体轻微起伏 */
+    .pelican-bob { animation: bob .55s ease-in-out infinite alternate; }
+    @keyframes bob { to { transform: translateY(-2.5px); } }
+
+    /* 围巾尾巴随风摆动 */
+    .scarf-tail {
+      transform-box: fill-box;
+      transform-origin: 100% 50%;
+      animation: scarf .85s ease-in-out infinite alternate;
+    }
+    @keyframes scarf {
+      from { transform: rotate(2deg); }
+      to   { transform: rotate(-5deg); }
+    }
+
+    /* 偶尔眨一下眼睛 */
+    .eyelid {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: blink 5s infinite;
+    }
+    @keyframes blink {
+      0%, 92%, 100% { transform: scaleY(0); opacity: 0; }
+      95%, 97%     { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* 尊重系统的“减少动态效果”设置 */
+    @media (prefers-reduced-motion: reduce) {
+      .wheel, .road-dashes, .chain, .cloud, .waves, .boat,
+      .pelican-bob, .scarf-tail, .eyelid { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <figure>
+    <h1 class="title">鹈鹕骑自行车</h1>
+    <p class="subtitle">Pelican on a Bicycle · SVG + CSS + JS 动画</p>
+
+    <div class="stage">
+      <!--
+        场景坐标：1200 × 675。
+        层次由后到前：背景 → 远侧腿 → 自行车 → 曲柄/近侧踏板 → 近侧腿 → 鹈鹕。
+      -->
+      <svg viewBox="0 0 1200 675" role="img" aria-labelledby="scene-title scene-desc" xmlns="http://www.w3.org/2000/svg">
+        <title id="scene-title">鹈鹕骑自行车</title>
+        <desc id="scene-desc">一只系着围巾的白色鹈鹕，骑着红色自行车沿海边公路前进，车轮和脚踏不停转动。</desc>
+
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fd3e8"/>
+            <stop offset=".55" stop-color="#c9edf2"/>
+            <stop offset=".82" stop-color="#ffe7c2"/>
+            <stop offset="1" stop-color="#ffd7a0"/>
+          </linearGradient>
+
+          <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#ffe08a" stop-opacity=".85"/>
+            <stop offset="1" stop-color="#ffe08a" stop-opacity="0"/>
+          </radialGradient>
+
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#5fb9cf"/>
+            <stop offset="1" stop-color="#a8e2e6"/>
+          </linearGradient>
+
+          <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#4b576a"/>
+            <stop offset="1" stop-color="#35404f"/>
+          </linearGradient>
+
+          <!-- 羽毛：左上受光，右下略暗 -->
+          <radialGradient id="feather" cx="35%" cy="25%" r="85%">
+            <stop offset="0" stop-color="#ffffff"/>
+            <stop offset=".65" stop-color="#fffaf0"/>
+            <stop offset="1" stop-color="#e9e1d1"/>
+          </radialGradient>
+
+          <linearGradient id="beak" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffc766"/>
+            <stop offset="1" stop-color="#ff9d3c"/>
+          </linearGradient>
+
+          <linearGradient id="pouch" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ffb347"/>
+            <stop offset="1" stop-color="#f47f2a"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ================= 1. 天空、太阳、云与海鸥 ================= -->
+        <rect width="1200" height="675" fill="url(#sky)"/>
+        <circle cx="972" cy="150" r="125" fill="url(#sun-glow)"/>
+        <circle cx="972" cy="150" r="56" fill="#ffd36e"/>
+        <circle cx="972" cy="150" r="44" fill="#ffe6a3" opacity=".6"/>
+
+        <g transform="translate(110 96)">
+          <g class="cloud cloud-1">
+            <path d="M0 34 C-4 18 10 8 26 12 C32 -6 58 -10 72 6 C86 -4 108 4 110 22 C122 26 122 42 108 44 L10 44 C-2 44 -6 38 0 34 Z" fill="#ffffff" opacity=".92"/>
+          </g>
+        </g>
+        <g transform="translate(455 152)">
+          <g class="cloud cloud-2">
+            <path d="M0 26 C-2 14 10 6 22 10 C28 -4 50 -6 60 8 C72 2 88 8 90 22 C100 26 100 36 88 38 L8 38 C-2 36 -4 30 0 26 Z" fill="#ffffff" opacity=".72"/>
+          </g>
+        </g>
+        <g transform="translate(760 70)">
+          <g class="cloud cloud-3">
+            <path d="M0 24 C-2 12 10 4 22 8 C28 -6 50 -8 60 6 C72 0 86 6 88 20 C98 24 98 34 86 36 L6 36 C-4 34 -4 28 0 24 Z" fill="#ffffff" opacity=".58"/>
+          </g>
+        </g>
+
+        <!-- 远处的小海鸥 -->
+        <g fill="none" stroke="#5c7a86" stroke-width="2.5" stroke-linecap="round" opacity=".55">
+          <path d="M300 246 q 9 -9 18 0 q 9 -9 18 0"/>
+          <path d="M346 222 q 7 -7 14 0 q 7 -7 14 0"/>
+          <path d="M838 128 q 7 -7 14 0 q 7 -7 14 0"/>
+        </g>
+
+        <!-- ================= 2. 海面、帆船与公路 ================= -->
+        <!-- 远处的岬角 -->
+        <path d="M0 400 L0 374 C60 366 128 372 190 400 Z" fill="#79b4a9" opacity=".65"/>
+        <path d="M1010 400 C1060 380 1130 370 1200 382 L1200 400 Z" fill="#79b4a9" opacity=".55"/>
+
+        <rect x="0" y="400" width="1200" height="140" fill="url(#sea)"/>
+
+        <!-- 海面波光：虚线段缓慢移动 -->
+        <g class="waves" fill="none" stroke="#ecfbfb" stroke-linecap="round">
+          <line x1="-30" y1="424" x2="1230" y2="424" stroke-width="4" stroke-dasharray="22 42" opacity=".55"/>
+          <line x1="-30" y1="444" x2="1230" y2="444" stroke-width="3" stroke-dasharray="14 58" opacity=".45"/>
+          <line x1="-30" y1="466" x2="1230" y2="466" stroke-width="4" stroke-dasharray="28 70" opacity=".35"/>
+          <line x1="-30" y1="492" x2="1230" y2="492" stroke-width="3" stroke-dasharray="12 52" opacity=".28"/>
+          <line x1="-30" y1="514" x2="1230" y2="514" stroke-width="3" stroke-dasharray="20 64" opacity=".22"/>
+        </g>
+
+        <!-- 小帆船 -->
+        <g transform="translate(180 414)">
+          <g class="boat">
+            <path d="M-26 8 L26 8 L18 20 L-18 20 Z" fill="#253247"/>
+            <path d="M0 -30 L0 8 L-20 8 Z" fill="#fffaf0" stroke="#253247" stroke-width="2.5" stroke-linejoin="round"/>
+            <path d="M3 -22 L3 8 L18 8 Z" fill="#ffd166" stroke="#253247" stroke-width="2.5" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- 公路 -->
+        <rect x="0" y="535" width="1200" height="140" fill="url(#road)"/>
+        <rect x="0" y="535" width="1200" height="5" fill="#f4d58d" opacity=".95"/>
+        <rect x="0" y="540" width="1200" height="12" fill="#2d3746" opacity=".35"/>
+        <line class="road-dashes" x1="-200" y1="614" x2="1400" y2="614"
+              stroke="#f4d58d" stroke-width="9" stroke-linecap="round" stroke-dasharray="70 90" opacity=".9"/>
+
+        <!-- 车与骑手的影子 -->
+        <ellipse cx="565" cy="557" rx="252" ry="12" fill="#1b2431" opacity=".32"/>
+
+        <!-- ================= 3. 远侧的腿与脚踏（在车架后面） ================= -->
+        <g id="far-leg-group">
+          <!-- 初始姿态（曲柄角度为 0），脚本会在第一帧接管 -->
+          <path id="far-leg-outline" d="M 538 342 L 582.11 413.49 L 514 466" fill="none" stroke="#253247" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="far-leg" d="M 538 342 L 582.11 413.49 L 514 466" fill="none" stroke="#d97706" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="pedal-far" transform="translate(514 472)">
+            <rect x="-18" y="-4.5" width="36" height="9" rx="4.5" fill="#1b2533"/>
+          </g>
+          <g id="far-foot" transform="translate(514 466)">
+            <path d="M-12 2 Q-2 -6 12 -2 L20 2 Q10 6 -4 5 Q-12 5 -12 2 Z"
+                  fill="#d97706" stroke="#253247" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- ================= 4. 自行车 ================= -->
+        <g id="bike">
+          <!-- 后轮（轮毂在 375,460） -->
+          <g transform="translate(375 460)">
+            <g class="wheel">
+              <circle r="88" fill="none" stroke="#253247" stroke-width="10"/>
+              <circle r="79" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+              <g stroke="#f6f0e3" stroke-width="2.5" stroke-linecap="round" opacity=".95">
+                <line x1="0" y1="-77" x2="0" y2="77"/>
+                <line x1="-77" y1="0" x2="77" y2="0"/>
+                <line x1="-54.5" y1="-54.5" x2="54.5" y2="54.5"/>
+                <line x1="-54.5" y1="54.5" x2="54.5" y2="-54.5"/>
+                <line x1="-29.5" y1="-71.2" x2="29.5" y2="71.2"/>
+                <line x1="-71.2" y1="-29.5" x2="71.2" y2="29.5"/>
+                <line x1="-71.2" y1="29.5" x2="71.2" y2="-29.5"/>
+                <line x1="-29.5" y1="71.2" x2="29.5" y2="-71.2"/>
+              </g>
+              <circle r="9" fill="#253247"/>
+              <circle r="4" fill="#f6f0e3"/>
+              <!-- 反光片：让轮子的转动更明显 -->
+              <circle cx="0" cy="-58" r="5" fill="#ffd166" stroke="#253247" stroke-width="2"/>
+            </g>
+          </g>
+
+          <!-- 前轮（轮毂在 755,460） -->
+          <g transform="translate(755 460)">
+            <g class="wheel wheel-front">
+              <circle r="88" fill="none" stroke="#253247" stroke-width="10"/>
+              <circle r="79" fill="none" stroke="#f6f0e3" stroke-width="4"/>
+              <g stroke="#f6f0e3" stroke-width="2.5" stroke-linecap="round" opacity=".95">
+                <line x1="0" y1="-77" x2="0" y2="77"/>
+                <line x1="-77" y1="0" x2="77" y2="0"/>
+                <line x1="-54.5" y1="-54.5" x2="54.5" y2="54.5"/>
+                <line x1="-54.5" y1="54.5" x2="54.5" y2="-54.5"/>
+                <line x1="-29.5" y1="-71.2" x2="29.5" y2="71.2"/>
+                <line x1="-71.2" y1="-29.5" x2="71.2" y2="29.5"/>
+                <line x1="-71.2" y1="29.5" x2="71.2" y2="-29.5"/>
+                <line x1="-29.5" y1="71.2" x2="29.5" y2="-71.2"/>
+              </g>
+              <circle r="9" fill="#253247"/>
+              <circle r="4" fill="#f6f0e3"/>
+              <circle cx="0" cy="-58" r="5" fill="#ffd166" stroke="#253247" stroke-width="2"/>
+            </g>
+          </g>
+
+          <!-- 后飞轮与链条 -->
+          <circle cx="375" cy="460" r="11" fill="#f1c75b" stroke="#253247" stroke-width="3"/>
+          <line class="chain" x1="375" y1="449" x2="552" y2="448" stroke="#253247" stroke-width="3.5" stroke-linecap="round"/>
+          <line class="chain" x1="375" y1="471" x2="552" y2="496" stroke="#253247" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- 车架：后下叉 / 后上叉 / 立管 / 上管 / 下管 / 头管 / 前叉 -->
+          <g fill="none" stroke="#e4573d" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="375" y1="460" x2="552" y2="472"/>
+            <line x1="375" y1="460" x2="505" y2="342"/>
+            <line x1="505" y1="342" x2="552" y2="472"/>
+            <line x1="505" y1="342" x2="692" y2="329"/>
+            <line x1="700" y1="358" x2="552" y2="472"/>
+            <line x1="692" y1="326" x2="706" y2="364" stroke-width="13"/>
+            <path d="M 706 364 Q 722 420 755 460"/>
+          </g>
+
+          <!-- 车架高光 -->
+          <g fill="none" stroke="#ff8a6b" stroke-width="3" stroke-linecap="round" opacity=".8">
+            <line x1="522" y1="338" x2="676" y2="327"/>
+            <line x1="690" y1="370" x2="568" y2="462"/>
+          </g>
+
+          <!-- 座管与车座 -->
+          <line x1="505" y1="342" x2="494" y2="318" stroke="#253247" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 468 318 C 482 308 512 310 526 318 C 532 324 522 332 508 332 L 478 332 C 464 330 460 324 468 318 Z"
+                fill="#7a4a2b" stroke="#253247" stroke-width="3.5" stroke-linejoin="round"/>
+
+          <!-- 车把、车铃与握把 -->
+          <path d="M 692 326 L 689 300" fill="none" stroke="#253247" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 689 300 C 698 286 724 284 746 295" fill="none" stroke="#253247" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="716" cy="288" r="6" fill="#ffd166" stroke="#253247" stroke-width="2.5"/>
+          <line x1="736" y1="291" x2="750" y2="298" stroke="#7a4a2b" stroke-width="11" stroke-linecap="round"/>
+
+          <!-- 牙盘与曲柄（#crank 由脚本绕五通旋转） -->
+          <g transform="translate(552 472)">
+            <circle r="25" fill="none" stroke="#f1c75b" stroke-width="6"/>
+            <circle r="16" fill="none" stroke="#253247" stroke-width="3" opacity=".55"/>
+            <g id="crank">
+              <line x1="-38" y1="0" x2="38" y2="0" stroke="#253247" stroke-width="8" stroke-linecap="round"/>
+              <circle cx="-38" cy="0" r="5" fill="#f1c75b"/>
+              <circle cx="38" cy="0" r="5" fill="#f1c75b"/>
+            </g>
+            <circle r="7" fill="#253247"/>
+          </g>
+        </g>
+
+        <!-- 近侧踏板：保持水平，由脚本定位 -->
+        <g id="pedal-near" transform="translate(590 472)">
+          <rect x="-18" y="-4.5" width="36" height="9" rx="4.5" fill="#253247"/>
+          <rect x="-12" y="-2.5" width="24" height="2.5" rx="1.25" fill="#8fa0b8" opacity=".7"/>
+        </g>
+
+        <!-- ================= 5. 近侧的腿与脚（在车架前面） ================= -->
+        <g id="near-leg-group">
+          <path id="near-leg-outline" d="M 548 346 L 621.81 386.1 L 590 466" fill="none" stroke="#253247" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+          <path id="near-leg" d="M 548 346 L 621.81 386.1 L 590 466" fill="none" stroke="#f59e0b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <g id="near-foot" transform="translate(590 466)">
+            <path d="M-12 2 Q-2 -6 12 -2 L20 2 Q10 6 -4 5 Q-12 5 -12 2 Z"
+                  fill="#f59e0b" stroke="#253247" stroke-width="3" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- ================= 6. 鹈鹕 ================= -->
+        <g id="pelican" class="pelican-bob">
+          <!-- 尾羽 -->
+          <g fill="#fffaf0" stroke="#253247" stroke-width="4" stroke-linejoin="round">
+            <path d="M 480 298 L 432 288 L 466 314 Z"/>
+            <path d="M 480 314 L 436 322 L 470 336 Z"/>
+            <path d="M 486 330 L 448 344 L 482 350 Z"/>
+          </g>
+
+          <!-- 脖子：深色描边 + 白色内层 -->
+          <path d="M 598 286 C 610 250 630 230 650 202" fill="none" stroke="#253247" stroke-width="44" stroke-linecap="round"/>
+          <path d="M 598 286 C 610 250 630 230 650 202" fill="none" stroke="#fffaf0" stroke-width="36" stroke-linecap="round"/>
+
+          <!-- 头冠 -->
+          <g fill="#fffaf0" stroke="#253247" stroke-width="3.5" stroke-linejoin="round">
+            <path d="M 654 160 Q 642 146 628 146 Q 640 156 648 170 Z"/>
+            <path d="M 660 154 Q 652 140 640 136 Q 650 148 654 162 Z"/>
+          </g>
+
+          <!-- 头 -->
+          <circle cx="670" cy="186" r="34" fill="url(#feather)" stroke="#253247" stroke-width="4"/>
+
+          <!-- 喉囊：先画，上沿被上喙压住 -->
+          <path d="M 696 194 C 730 206 790 218 842 204 C 826 236 790 256 752 250 C 722 245 700 222 696 194 Z"
+                fill="url(#pouch)" stroke="#253247" stroke-width="4" stroke-linejoin="round"/>
+
+          <!-- 上喙 -->
+          <path d="M 694 174 C 738 178 800 186 844 198 C 852 200 852 210 842 210 C 800 204 740 198 694 198 Z"
+                fill="url(#beak)" stroke="#253247" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 712 182 C 750 186 800 193 832 201" fill="none" stroke="#ffe1a6" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+          <circle cx="714" cy="188" r="2.2" fill="#253247" opacity=".7"/>
+
+          <!-- 眼睛与眼皮 -->
+          <circle cx="682" cy="176" r="8" fill="#253247"/>
+          <circle cx="684.5" cy="173.5" r="2.6" fill="#ffffff"/>
+          <ellipse class="eyelid" cx="682" cy="176" rx="9" ry="9" fill="#fffaf0"/>
+
+          <!-- 身体 -->
+          <path d="M 458 300 C 456 262 492 234 544 232 C 596 230 632 256 634 292 C 636 328 602 356 552 356 C 502 356 462 334 458 300 Z"
+                fill="url(#feather)" stroke="#253247" stroke-width="4"/>
+
+          <!-- 羽毛纹理 -->
+          <g fill="none" stroke="#d8cebb" stroke-width="3" stroke-linecap="round">
+            <path d="M 486 292 C 502 280 526 276 546 280"/>
+            <path d="M 480 312 C 500 304 524 302 544 306"/>
+            <path d="M 494 332 C 512 326 534 326 552 330"/>
+          </g>
+
+          <!-- 围巾：两条飘带 + 绕颈的一圈 -->
+          <g class="scarf-tail">
+            <path d="M 614 234 C 594 222 576 222 554 208 C 570 230 590 244 612 248 Z"
+                  fill="#2a9d8f" stroke="#253247" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M 616 246 C 598 248 582 246 566 240 C 580 258 598 260 614 256 Z"
+                  fill="#1f8377" stroke="#253247" stroke-width="3.5" stroke-linejoin="round"/>
+          </g>
+          <rect x="-16" y="-9" width="32" height="18" rx="8"
+                fill="#2a9d8f" stroke="#253247" stroke-width="3.5"
+                transform="translate(625 238) rotate(-35)"/>
+
+          <!-- 翅膀：向前伸出握住车把 -->
+          <path d="M 574 268 C 600 254 636 270 666 286 C 694 298 718 292 740 294 C 734 306 708 313 678 311 C 648 322 606 316 582 298 C 570 288 566 276 574 268 Z"
+                fill="url(#feather)" stroke="#253247" stroke-width="4" stroke-linejoin="round"/>
+          <g fill="none" stroke="#cfc4b0" stroke-width="3" stroke-linecap="round">
+            <path d="M 604 280 C 628 282 652 292 674 300"/>
+            <path d="M 614 296 C 636 300 656 306 676 308"/>
+            <path d="M 678 300 Q 702 306 724 299"/>
+          </g>
+          <!-- 翼尖羽毛压住握把 -->
+          <path d="M 728 288 Q 742 286 750 296 Q 742 306 728 304 Z"
+                fill="#fffaf0" stroke="#253247" stroke-width="3.5" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    </div>
+  </figure>
+
+  <script>
+    /*
+      骑行动作的“传动系统”：
+      1. 曲柄绕五通（552,472）旋转，两个踏板始终保持在圆上且保持水平；
+      2. 脚掌踩在踏板上沿；
+      3. 用两段式反向运动学（IK）根据髋部和脚掌位置求膝盖，保证大腿、小腿始终相连。
+      车轮、路面、云朵和围巾则交给 CSS 动画。
+    */
+    (() => {
+      const BB = { x: 552, y: 472 };   // 五通（曲柄中心）
+      const CRANK_RADIUS = 38;          // 曲柄长度
+      const THIGH = 84;                 // 大腿长度
+      const SHIN = 86;                  // 小腿长度
+      const CRANK_PERIOD = 1.1;        // 蹬一圈的秒数
+
+      const crank = document.getElementById('crank');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      const legs = [
+        { // 远侧腿
+          phase: Math.PI,
+          hip: { x: 538, y: 342 },
+          pedal: document.getElementById('pedal-far'),
+          outline: document.getElementById('far-leg-outline'),
+          fill: document.getElementById('far-leg'),
+          foot: document.getElementById('far-foot')
+        },
+        { // 近侧腿
+          phase: 0,
+          hip: { x: 548, y: 346 },
+          pedal: document.getElementById('pedal-near'),
+          outline: document.getElementById('near-leg-outline'),
+          fill: document.getElementById('near-leg'),
+          foot: document.getElementById('near-foot')
+        }
+      ];
+
+      // 已知髋、脚两点和两段腿长，求膝盖位置；膝盖始终朝车头方向弯。
+      function solveKnee(hip, foot) {
+        const dx = foot.x - hip.x;
+        const dy = foot.y - hip.y;
+        const d = Math.hypot(dx, dy);
+
+        // 余弦定理：膝盖在“髋 → 脚”连线上的投影长度
+        const along = (THIGH * THIGH - SHIN * SHIN + d * d) / (2 * d);
+        const bend = Math.sqrt(Math.max(0, THIGH * THIGH - along * along));
+        const ux = dx / d;
+        const uy = dy / d;
+
+        return {
+          x: hip.x + along * ux + bend * uy,
+          y: hip.y + along * uy - bend * ux
+        };
+      }
+
+      function paintLeg(leg, foot) {
+        const knee = solveKnee(leg.hip, foot);
+        const d = `M ${leg.hip.x} ${leg.hip.y} L ${knee.x.toFixed(2)} ${knee.y.toFixed(2)} L ${foot.x.toFixed(2)} ${foot.y.toFixed(2)}`;
+        leg.outline.setAttribute('d', d);
+        leg.fill.setAttribute('d', d);
+        leg.foot.setAttribute('transform', `translate(${foot.x.toFixed(2)} ${foot.y.toFixed(2)})`);
+      }
+
+      function frame(ms) {
+        const angle = reducedMotion ? 0.9 : (ms / 1000) * (Math.PI * 2 / CRANK_PERIOD);
+        crank.setAttribute('transform', `rotate(${(angle * 180 / Math.PI).toFixed(2)})`);
+
+        for (const leg of legs) {
+          const a = angle + leg.phase;
+          const pedal = {
+            x: BB.x + CRANK_RADIUS * Math.cos(a),
+            y: BB.y + CRANK_RADIUS * Math.sin(a)
+          };
+
+          leg.pedal.setAttribute('transform', `translate(${pedal.x.toFixed(2)} ${pedal.y.toFixed(2)})`);
+
+          // 脚掌落在踏板上沿，而不是踏板中心
+          paintLeg(leg, { x: pedal.x, y: pedal.y - 6 });
+        }
+
+        if (!reducedMotion) requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
+  </script>
+</body>
+</html>
