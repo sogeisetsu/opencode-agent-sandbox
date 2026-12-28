@@ -13,7 +13,17 @@
 
 ## 目录
 
-一级是领域，二级是类目（链接直接指到对应类目的 `README.md` 或目录）。新知识按领域归入对应二级文件夹，跨领域才新建类目并同步这张表。
+一级是领域，二级是类目（链接直接指到对应类目的 `README.md` 或目录）。新知识按领域归入对应二级文件夹，跨领域才新建类目并同步这张表。先看下面的总览定位领域，再进各领域表查具体类目。
+
+### 一级领域总览
+
+| 一级文件夹 | 管什么 |
+|---|---|
+| [`git-github/`](git-github/) | 版本控制与代码托管：Git 操作（分支、远程、工作树）与 GitHub 生态（`gh` CLI、凭据轮换、公开代码搜索、agent 可安装物）的机制和排查 |
+| [`agent-harnesses/`](agent-harnesses/) | 各 Agent Harness 与客户端（DSH、OpenCode、OMO slim、WorkBuddy、VS Code）的配置、插件、沙箱与会话机制，以及跨工具的指令注入、规划与审查能力 |
+| [`eval-and-model/`](eval-and-model/) | 模型跑分口径、档位与路由选型、同一提示词下多模型产物的横向对比，以及浏览器动画性能测量 |
+| [`tooling-and-env/`](tooling-and-env/) | 独立工具与本机环境：浏览器自动化、免 Key 搜索、图像 skill、Windows Shell / WSL、PDF 生成、加密数据库读取 |
+| [`domain-notes/`](domain-notes/) | 特定领域的事实查证与笔记（天主教、影视动画史、食品安全、考试备考、读书笔记、中文改写提示词），以外部文档级为主 |
 
 ### 1. `git-github/` —— 版本控制与代码托管
 
