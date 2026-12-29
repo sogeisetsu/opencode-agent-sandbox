@@ -1,6 +1,6 @@
 # deepseek-harness/ —— 类内索引
 
-本目录是整个 `knowledge/` 里关于 **DeepSeek Harness（DSH）** 的知识，目前 26 篇，按下面的六组分为三级子文件夹（`01-config-identity/`、`02-model-credentials/`、`03-permissions-sandbox/`、`04-plugins-mcp/`、`05-runtime-process/`、`06-session-capabilities/`），本 `README.md` 留在目录根部作为入口。总索引在 [knowledge/README.md](../../README.md)，这里只负责回答两件事：**每篇讲什么**、**它们之间怎么接**。
+本目录是整个 `knowledge/` 里关于 **DeepSeek Harness（DSH）** 的知识，目前 27 篇，按下面的六组分为三级子文件夹（`01-config-identity/`、`02-model-credentials/`、`03-permissions-sandbox/`、`04-plugins-mcp/`、`05-runtime-process/`、`06-session-capabilities/`），本 `README.md` 留在目录根部作为入口。总索引在 [knowledge/README.md](../../README.md)，这里只负责回答两件事：**每篇讲什么**、**它们之间怎么接**。
 
 DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有效窗口起点；没标日期的按文内版本号判断。**读之前先看日期**，一个 rc 周期之外的行为要按当次版本复核。
 
@@ -17,6 +17,7 @@ DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有
 | 改完插件要不要重启 / 刷新页面 | [插件热加载-三条通道与两个门槛.md](04-plugins-mcp/插件热加载-三条通道与两个门槛.md) |
 | 想装第三方插件、担心安全 | [插件安全评审方法论.md](04-plugins-mcp/插件安全评审方法论.md) |
 | 原生缺什么、该补哪个插件 | [插件生态-原生短板与包名核实.md](04-plugins-mcp/插件生态-原生短板与包名核实.md) |
+| 把 Pi 接进 DSH / 在 DSH 里跑 Pi 扩展 / 迁移 Pi 会话 | [Pi连接-DSH与Pi桥接方案.md](04-plugins-mcp/Pi连接-DSH与Pi桥接方案.md) |
 | shell 被拒、workspace 里写不进去 | [Windows沙箱-已有子目录不可写.md](03-permissions-sandbox/Windows沙箱-已有子目录不可写.md)、[权限-沙箱与提权.md](03-permissions-sandbox/权限-沙箱与提权.md) |
 | 判断当前是桌面版还是浏览器版 | [运行环境-Desktop还是浏览器Web.md](05-runtime-process/运行环境-Desktop还是浏览器Web.md) |
 | 自己起一个 web 端、想让它常驻 | [Web进程-启动常驻与Desktop共存.md](05-runtime-process/Web进程-启动常驻与Desktop共存.md) |
@@ -74,6 +75,7 @@ DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有
 | [插件体系与安装.md](04-plugins-mcp/插件体系与安装.md) | 三份清单（profile 的 `package.json` / 包内 `package.json` / patch 的 row）各管什么；**插件能跑起来的充要条件是「包装得到 + 有一行 row」**；面板状态、安装状态、实际加载是三件事；`reconcile` 只写 `package.json` 从不写 patch。 |
 | [插件热加载-三条通道与两个门槛.md](04-plugins-mcp/插件热加载-三条通道与两个门槛.md) | 三条更新通道（Host apply / client bundle stat-poll / client graph SSE）与两个硬门槛；绝大多数装卸改**不需要重启**。 |
 | [插件生态-原生短板与包名核实.md](04-plugins-mcp/插件生态-原生短板与包名核实.md) | 原生四块短板（跨会话记忆、自动备份、单一付费搜索、无市场）与该补什么；含公共 registry 上包名存废的逐个核实结果。 |
+| [Pi连接-DSH与Pi桥接方案.md](04-plugins-mcp/Pi连接-DSH与Pi桥接方案.md) | DSH 与 Pi coding agent 的 8 类跨宿主关系（T1–T8）与 24 项清单：Pi 扩展兼容（`pi2dsh`）、主循环替换（`dsh-pi-agent`）、子代理（`dsh-pi-subagent`）、反向 provider（`pi-dsh`）、双向互通（`dsh-pi-bridge`）、会话迁移（`dsh-chat-import`）等；含版本兼容线、场景选型、命名陷阱与安全边界。 |
 | [插件安全评审方法论.md](04-plugins-mcp/插件安全评审方法论.md) | 插件是**进程内代码**，装上就等于交出当前用户全部权限；零执行读源码、扫描器只产证据、结论必须人给；26 条规则与输出契约。 |
 | [MCP-配置凭据传输与排障.md](04-plugins-mcp/MCP-配置凭据传输与排障.md) | 0.3.0 的 `dsh-mcp-manager/server` **一服务一行**新写法（旧 `config.servers` 字典仍能跑）；`insert` 新增 / 顶层 `id` 覆盖的静默跳过坑；`${credential:...}` 必须有 credentials provider 与 `expandTemplates`、为什么得走 manager；stdio vs streamable-http（环境清洗）；连接器页默认关且只读 manager/server 行；`failOnStartupError: false` 工具消失但界面无提示；paddleocr 专项。 |
 
@@ -128,6 +130,7 @@ flowchart TB
     PL3["生态与包名核实"]
     PL4["安全评审"]
     MCP["MCP 配置与凭据"]
+    PL5["Pi 连接与选型"]
   end
   subgraph RUNTIME["运行形态"]
     RT1["Desktop 还是 Web"]
@@ -159,6 +162,7 @@ flowchart TB
   PL1 --> PL4
   PL3 --> PL4
   PL1 --> MCP
+  PL1 --> PL5
   CRED --> MCP
   RT1 --> RT2
   PROF --> RT1
@@ -195,6 +199,7 @@ flowchart TB
 | [自动化任务-Schedule机制与归档边界.md](06-session-capabilities/自动化任务-Schedule机制与归档边界.md) | 以自带文档为主，未逐项实点 GUI。 |
 | [子代理与团队模式-两层关系与开关.md](06-session-capabilities/子代理与团队模式-两层关系与开关.md) | 结论来自包内源码与 README，未做 A/B 实测；「模型可能对小任务也开板」是推断，「工具表里没有 `interrupt_agent`」的原因未查明。 |
 | [MCP-配置凭据传输与排障.md](04-plugins-mcp/MCP-配置凭据传输与排障.md) | 0.3.0 的字段与机制经本机打包归档的源码/文档复核；但 9 server / 37 工具清单、paddleocr 的分辨率与印章噪声、连接器 GUI 文案来自前次会话转述，本轮未复跑，文末单列了未核实项。 |
+| [Pi连接-DSH与Pi桥接方案.md](04-plugins-mcp/Pi连接-DSH与Pi桥接方案.md) | 全部结论来自外部调研报告（文档级）；本轮只用 `npm view` 复核了包版本与 peer/engines 兼容范围，未安装、未运行任何插件，星标/下载量/最近提交未逐项重查。 |
 
 其余各篇以行内标注证据等级；单列「未核实项」的只是其中一部分，引用前按篇内标注核对（**已验证** / **源码级** / **文档级** / **推测**）。
 
