@@ -1,6 +1,6 @@
 # deepseek-harness/ —— 类内索引
 
-本目录是整个 `knowledge/` 里关于 **DeepSeek Harness（DSH）** 的知识，目前 27 篇，按下面的六组分为三级子文件夹（`01-config-identity/`、`02-model-credentials/`、`03-permissions-sandbox/`、`04-plugins-mcp/`、`05-runtime-process/`、`06-session-capabilities/`），本 `README.md` 留在目录根部作为入口。总索引在 [knowledge/README.md](../../README.md)，这里只负责回答两件事：**每篇讲什么**、**它们之间怎么接**。
+本目录是整个 `knowledge/` 里关于 **DeepSeek Harness（DSH）** 的知识，目前 28 篇，按下面的六组分为三级子文件夹（`01-config-identity/`、`02-model-credentials/`、`03-permissions-sandbox/`、`04-plugins-mcp/`、`05-runtime-process/`、`06-session-capabilities/`），本 `README.md` 留在目录根部作为入口。总索引在 [knowledge/README.md](../../README.md)，这里只负责回答两件事：**每篇讲什么**、**它们之间怎么接**。
 
 DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有效窗口起点；没标日期的按文内版本号判断。**读之前先看日期**，一个 rc 周期之外的行为要按当次版本复核。
 
@@ -21,6 +21,7 @@ DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有
 | shell 被拒、workspace 里写不进去 | [Windows沙箱-已有子目录不可写.md](03-permissions-sandbox/Windows沙箱-已有子目录不可写.md)、[权限-沙箱与提权.md](03-permissions-sandbox/权限-沙箱与提权.md) |
 | 判断当前是桌面版还是浏览器版 | [运行环境-Desktop还是浏览器Web.md](05-runtime-process/运行环境-Desktop还是浏览器Web.md) |
 | 自己起一个 web 端、想让它常驻 | [Web进程-启动常驻与Desktop共存.md](05-runtime-process/Web进程-启动常驻与Desktop共存.md) |
+| 桌面版为什么占内存、社区 Tauri/GPUI 重写能不能用 | [Desktop壳与社区重写版-资源占用与选型.md](05-runtime-process/Desktop壳与社区重写版-资源占用与选型.md) |
 | 让模型定时跑任务 | [自动化任务-Schedule机制与归档边界.md](06-session-capabilities/自动化任务-Schedule机制与归档边界.md) |
 | 会话太长、压缩会不会丢东西 | [压缩-遮蔽边界与缓存代价.md](06-session-capabilities/压缩-遮蔽边界与缓存代价.md) |
 | 轨迹面板看不懂、`run_code` 没出现 | [轨迹视图与run_code渲染.md](06-session-capabilities/轨迹视图与run_code渲染.md)、[run_code-双通道-工具化编排.md](06-session-capabilities/run_code-双通道-工具化编排.md) |
@@ -87,6 +88,7 @@ DSH 走 nightly 预发布，**多数篇**开头标了「核对」日期作为有
 |---|---|
 | [运行环境-Desktop还是浏览器Web.md](05-runtime-process/运行环境-Desktop还是浏览器Web.md) | `DSH_WEB_URL` 两边都有，**不具区分性**；以 `DSH_PROFILE` 为主，`ELECTRON_RUN_AS_NODE` 与 checkout 路径佐证。`headless` / `sdk` 等无 GUI 取值也要能识别。 |
 | [Web进程-启动常驻与Desktop共存.md](05-runtime-process/Web进程-启动常驻与Desktop共存.md) | `dsh web` = `dsh --profile web`；用启动时打印的带 token URL 认证，裸地址 401；前台常驻要交给任务计划程序；Desktop 与 Web 可同时跑但有代价。 |
+| [Desktop壳与社区重写版-资源占用与选型.md](05-runtime-process/Desktop壳与社区重写版-资源占用与选型.md) | 官方 Desktop 仍是 Electron（0.4.0-rc.2 / Electron 44.11.5 / Chromium 152 / Node 24.22.3）；本机 6 进程，工作集与私有内存约 1.1/1.3 GB；`dsh web` 去壳但留 Node；社区 `dsh-tauri` 仍内置 Chromium 且 MIT 附加"禁止商业性二次开发"条款，`dsh-bun` 仅 18 星且基准为作者自测，GPUI 重写仅 Apple Silicon、无发布包。 |
 
 ### 六、会话内能力与视图
 
@@ -200,6 +202,7 @@ flowchart TB
 | [子代理与团队模式-两层关系与开关.md](06-session-capabilities/子代理与团队模式-两层关系与开关.md) | 结论来自包内源码与 README，未做 A/B 实测；「模型可能对小任务也开板」是推断，「工具表里没有 `interrupt_agent`」的原因未查明。 |
 | [MCP-配置凭据传输与排障.md](04-plugins-mcp/MCP-配置凭据传输与排障.md) | 0.3.0 的字段与机制经本机打包归档的源码/文档复核；但 9 server / 37 工具清单、paddleocr 的分辨率与印章噪声、连接器 GUI 文案来自前次会话转述，本轮未复跑，文末单列了未核实项。 |
 | [Pi连接-DSH与Pi桥接方案.md](04-plugins-mcp/Pi连接-DSH与Pi桥接方案.md) | 全部结论来自外部调研报告（文档级）；本轮只用 `npm view` 复核了包版本与 peer/engines 兼容范围，未安装、未运行任何插件，星标/下载量/最近提交未逐项重查。 |
+| [Desktop壳与社区重写版-资源占用与选型.md](05-runtime-process/Desktop壳与社区重写版-资源占用与选型.md) | 本机版本、进程数与内存为本轮实测；社区项目的架构、性能与兼容性来自各自 README 或作者自测，**均未安装运行**；"官方无 Rust/Tauri 桌面版"沿用前序调研结论，未遍历全部分发渠道。 |
 
 其余各篇以行内标注证据等级；单列「未核实项」的只是其中一部分，引用前按篇内标注核对（**已验证** / **源码级** / **文档级** / **推测**）。
 
