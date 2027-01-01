@@ -3,7 +3,7 @@
 这个文件夹放的是**搞明白了**的知识：踩过的坑、验证过的命令、搞清楚的机制。**不限于 Git / GitHub** —— 任何领域、任何工具、任何流程都往这里收，成不成类只看有没有第二个同类文件。
 不是教程搬运。
 
-证据来源有两路：本机实测（默认），和外部文档（资料库/云文档里的调研、上游文档与包元数据、上游源码）。后者允许收，但**按文件标证据等级**，不按类目划例外：**已验证** > **源码级** > **文档级** > **推测**，未验证项在文末单列。整类非实测的目前是 `domain-notes/reading-notes/`（用户要求归档的读书/史料笔记，按原文保留）、`domain-notes/screen-history/`（外部资料整理的动画史与传统工艺、《滑铁卢》查证，两轮检索复核）、`domain-notes/catholic/`（中国天主教人物/教区与拉丁文圣经的公开资料查证）、`domain-notes/food-safety/`（火锅丸子的含肉量标准、检测结果与选购，公开资料检索复核）、`domain-notes/consumer-products/`（永艺新沃克 Pro+/Max+ 参数与价格对比、2026 年度四平台平价好物参考榜及榜单路由器 OpenWrt 支持核对，用户材料口径，非本机实测）、`tooling-and-env/windows-desktop-apps/`（Windows 开源桌面工具选型，前序调研口径 + GitHub 元数据复核，未安装实测）。分级细则与复核要求见仓库根 `AGENTS.md` 的 `knowledge/` 一节。
+证据来源有两路：本机实测（默认），和外部文档（资料库/云文档里的调研、上游文档与包元数据、上游源码）。后者允许收，但**按文件标证据等级**，不按类目划例外：**已验证** > **源码级** > **文档级** > **推测**，未验证项在文末单列。整类非实测的目前是 `domain-notes/reading-notes/`（用户要求归档的读书/史料笔记，按原文保留）、`domain-notes/screen-history/`（外部资料整理的动画史与传统工艺、《滑铁卢》查证，两轮检索复核）、`domain-notes/catholic/`（中国天主教人物/教区与拉丁文圣经的公开资料查证）、`domain-notes/food-safety/`（火锅丸子的含肉量标准、检测结果与选购，公开资料检索复核）、`domain-notes/consumer-products/`（永艺新沃克 Pro+/Max+ 参数与价格对比、2026 年度四平台平价好物参考榜及榜单路由器 OpenWrt 支持核对，用户材料口径，非本机实测）、`tooling-and-env/windows-desktop-apps/`（Windows 开源桌面工具选型，前序调研口径 + GitHub 元数据复核，未安装实测）、`domain-notes/python-internals/`（CPython 3.15 JIT 的分层执行与 Copy-and-Patch，上游 3.15 源码与官方文档核对，本机未构建 JIT 实测）。分级细则与复核要求见仓库根 `AGENTS.md` 的 `knowledge/` 一节。
 
 ## 怎么用
 
@@ -23,7 +23,7 @@
 | [`agent-harnesses/`](agent-harnesses/) | 各 Agent Harness 与客户端（DSH、OpenCode、OMO slim、WorkBuddy、VS Code）的配置、插件、沙箱与会话机制，以及跨工具的指令注入、规划与审查能力 |
 | [`eval-and-model/`](eval-and-model/) | 模型跑分口径、档位与路由选型、同一提示词下多模型产物的横向对比，以及浏览器动画性能测量 |
 | [`tooling-and-env/`](tooling-and-env/) | 独立工具与本机环境：浏览器自动化、免 Key 搜索、图像 skill、Windows Shell / WSL、PDF 生成、加密数据库读取、Windows 开源桌面工具选型 |
-| [`domain-notes/`](domain-notes/) | 特定领域的事实查证与笔记（天主教、影视动画史、食品安全、电商商品与刷机选购、考试备考、读书笔记、中文改写提示词），以外部文档级为主 |
+| [`domain-notes/`](domain-notes/) | 特定领域的事实查证与笔记（天主教、影视动画史、食品安全、电商商品与刷机选购、考试备考、读书笔记、中文改写提示词、CPython 运行时/JIT 内部机制），以外部文档级为主 |
 
 ### 1. `git-github/` —— 版本控制与代码托管
 
@@ -78,6 +78,7 @@
 | [`domain-notes/catholic/`](domain-notes/catholic/) | 中国天主教的人物、教区与教会法查证：济南教区张宪旺主教的选举/批准/祝圣/继任、2004 年有无中梵协议、主教座堂与主教府的区别、韩承博神父履历与任职；来源冲突（断交 1951/1954）与未核实项单列；天主教与圣经的公开资料查证：拉丁文作为拉丁教会礼仪/法律/神学语言的定位、从《武加大译本》到梵二与 2025 年教廷新《总规章》的脉络（拉丁文不再作为教廷第一官方语言、文书可用其他语言、2025 年 34 个教区获旧礼弥撒堂区许可）；圣经原文三语（希伯来文/亚兰文/希腊文）、73 卷正典、耶稣未写圣经、作者的传统归属与现代争议、哪些作者接触过耶稣 |
 | [`domain-notes/exam-prep/`](domain-notes/exam-prep/) | 考试备考的事实与真伪校验：山东省考行政执法专业科目的考情、回忆版真题发布节奏与入口、小红书笔记 ID 时间戳反推、AI 假真题三处硬特征；方法可迁移，日期/题量/渠道以当年度公告为准 |
 | [`domain-notes/food-safety/`](domain-notes/food-safety/) | 火锅丸子的含肉量标准与选购：SB/T 10610 分级（总含肉量 65%/55%/45%）、SB/T 10379 的 8% 与 10% 下限、DBS44/005-2024 汕头牛肉丸（>90%）与 T/CZBXBZ 01-2025 潮州牛肉丸（≥80%）的差异；蟹棒、龙虾丸、墨鱼丸等品类的主料与「名不副实」情形；香港消委会 60 款肉丸检测（高钠、猪/鸡基因、龙虾丸无甲壳类基因）；看标准号、配料表、定量标示与营养成分表的选购清单 |
+| [`domain-notes/python-internals/`](domain-notes/python-internals/) | CPython 3.15 的 JIT 分层执行：字节码与自适应特化（Tier 1）→ 回边/入口计数器（默认 4000/8190、backoff 6 与 8190 退避）→ trace 录制与 uops 优化 → Copy-and-Patch（构建期 LLVM 21 生成 stencil，运行时回填）→ executor、`ENTER_EXECUTOR` 与 deopt/side exit；含 configure 四值与 `PYTHON_JIT` 启用方式、3.15 官方性能口径、PEP 836 撤回与 main 分支现状（2027-01-01），标源码级/文档级 |
 | [`domain-notes/reading-notes/`](domain-notes/reading-notes/) | 读书/史料笔记（非实测）：《卫国那些事儿》与《左传》引文核对 |
 | [`domain-notes/screen-history/`](domain-notes/screen-history/) | 早期美国动画的放映与工艺：米老鼠短片作为正片前加映短片的首映与重映、黑白与三色 Technicolor 的时间线和成本口径、1928 年电视的真实状态、赛璐珞分层描线 / 背面涂色 / 定位钉 / 逐格曝光 / 一拍二的完整流程，以及「分层 vs 涂背面」的目的差异；另收《蒸汽船威利》「首部有声片」之争（Song Car-Tunes / 晚餐时光）、barsheet 与弹球同步、鹦鹉台词与三个榜单名次；以及感光胶片的冲洗链条（潜影→显影→停显→定影）、「正/负是影像极性而非胶片品种」、原底→中间正片→中间负片→发行拷贝的四代链路、反转片这条绕路与 Polavision 这个「拍完即播」的唯一例外；电影史查证：《滑铁卢》（1970）是意大利主导的意苏合拍片，不是纯苏联电影；邦达尔丘克是苏联体制内导演，参与者而非「自由艺术家」；出品国判定标准与苏联合拍制度，附 2026-12-27 对英/俄维基与 Mosfilm 官网的复核记录及未核实项（预算口径、奥斯卡年份差异、苏联观影人次未找到依据） |
 | [`domain-notes/writing-prompts/`](domain-notes/writing-prompts/) | 中文改写提示词：降 AI 检测清单（用户实测约 40%→0.x%，未独立复现）、它实际改了什么、已知副作用 |
