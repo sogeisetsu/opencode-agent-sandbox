@@ -19,7 +19,7 @@ flowchart TD
 
     subgraph NOJIT["未启用 JIT：停在字节码"]
         direction TB
-        T1["自适应解释器（Tier 1）<br/>取指令 → 分派到 C 处理函数"]
+        T1["自适应解释器（Tier 1）<br/>取指令 → 分派到 C 处理函数<br/>分派：computed goto / tail call / switch"]
         SPEC["自适应特化<br/>单条指令就地改写<br/>如 BINARY_OP_ADD_INT"]
         CPU1["CPU 执行解释器自身的机器码<br/>Python 字节码始终是数据"]
         DONE["程序跑完"]
@@ -30,19 +30,22 @@ flowchart TD
 
     subgraph JIT["启用 JIT：解释器 + 热点旁路"]
         direction TB
-        T2["自适应解释器照常执行<br/>+ 同样的自适应特化"]
-        CNT{"热点判定：JUMP_BACKWARD 回边<br/>或 RESUME 入口的计数器归零？<br/>3.15 默认 4000 / 8190"}
+        T2["自适应解释器照常执行<br/>+ 同样的自适应特化<br/>（分派方式同上）"]
+        CNT{"热点判定：计数器归零？<br/>JUMP_BACKWARD 回边：默认 4000<br/>RESUME 入口：默认 8190"}
         OPT["trace 录制：记录实际执行路径<br/>字节码逐条翻译成 uops<br/>→ 优化（类型特化/常量传播/寄存器分配）"]
         CP["Copy-and-Patch<br/>按 trace 拼接 stencil + 回填操作数与地址"]
         EXE["executor 挂到 code object<br/>起始指令替换为 ENTER_EXECUTOR"]
         RUN["CPU 执行运行时生成的机器码"]
-        DEOPT{"guard 失败 / 不支持的操作<br/>/ 异常？"}
+        GUARD{"guard 失败 / 不支持的操作<br/>/ 异常？"}
+        SIDE["side exit（EXIT_IF）<br/>可能触发录制另一条 trace"]
+        DEOPT["deopt（DEOPT_IF）<br/>直接回 Tier 1，不录制"]
 
         T2 --> CNT
         CNT -- "否：冷代码继续解释执行" --> T2
-        CNT -- "是：热点" --> OPT --> CP --> EXE --> RUN --> DEOPT
-        DEOPT -- "否：继续跑机器码" --> RUN
-        DEOPT -- "是：deopt / side exit" --> T2
+        CNT -- "是：热点" --> OPT --> CP --> EXE --> RUN --> GUARD
+        GUARD -- "否：继续跑机器码" --> RUN
+        GUARD -- "是：side exit" --> SIDE --> T2
+        GUARD -- "是：deopt" --> DEOPT --> T2
     end
 
     MODE -- "是" --> T2
@@ -53,8 +56,8 @@ flowchart TD
 读图补充：
 
 - 两条路径共用「源码 → AST → 字节码 → `.pyc`」这段，有没有 JIT 都一样。
-- 触发点不只有回边：`JUMP_BACKWARD`（回边，默认阈值 4000）和 `RESUME`（函数入口，默认阈值 8190）都能让计数器归零并进入追踪；图中只画了循环场景。
-- 图里的「deopt / side exit」是两类退出：side exit（`EXIT_IF` 型守卫失败）可能触发录制另一条 trace；deopt（`DEOPT_IF`）不会触发录制，直接回 Tier 1。
+- 热点触发点不止回边：图中并列画出 `JUMP_BACKWARD` 回边（默认 4000）和 `RESUME` 函数入口（默认 8190）；任一位置的计数器归零都会进入追踪。函数入口阈值更高，用来让函数先热起来、便于内联。
+- 退出分成两类：side exit（`EXIT_IF` 型守卫失败）可能触发录制另一条 trace；deopt（`DEOPT_IF`）直接回 Tier 1、不触发录制；终止符是 `_EXIT_TRACE` / `_DEOPT`。
 - 分派方式不一定是 `switch`：取决于构建方式（computed goto / tail call / switch）；3.15 官方 Windows 64 位二进制改用 tail-calling interpreter。
 
 ## 分层拆解
